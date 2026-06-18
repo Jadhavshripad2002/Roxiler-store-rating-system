@@ -190,6 +190,7 @@ function AdminUsers() {
                 <th style={{ padding: "12px" }}>Email</th>
                 <th style={{ padding: "12px" }}>Address</th>
                 <th style={{ padding: "12px" }}>Role</th>
+                <th style={{ padding: "12px" }}>Actions</th>
               </tr>
             </thead>
 
@@ -253,12 +254,37 @@ function AdminUsers() {
                     >
                       {user.role}
                     </td>
+
+                    <td
+                      style={{
+                        padding: "12px",
+                        borderBottom: "1px solid #ddd",
+                        textAlign: "center",
+                      }}
+                    >
+                      <button
+                        onClick={() =>
+                          navigate(`/admin/user-details/${user.id}`)
+                        }
+                        style={{
+                          backgroundColor: "#16a34a",
+                          color: "white",
+                          border: "none",
+                          padding: "6px 12px",
+                          borderRadius: "6px",
+                          cursor: "pointer",
+                          fontSize: "13px",
+                        }}
+                      >
+                        View Details
+                      </button>
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
                   <td
-                    colSpan="5"
+                    colSpan="6"
                     style={{
                       textAlign: "center",
                       padding: "20px",

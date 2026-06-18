@@ -59,6 +59,7 @@ const router = express.Router();
 
 const auth = require("../middleware/auth");
 const roleAuth = require("../middleware/roleAuth");
+const { validateAddUser, validateAddStore } = require("../middleware/validation");
 
 const {
   dashboard,
@@ -84,6 +85,7 @@ router.post(
   "/add-user",
   auth,
   roleAuth("ADMIN"),
+  validateAddUser,
   addUser
 );
 
@@ -92,6 +94,7 @@ router.post(
   "/add-store",
   auth,
   roleAuth("ADMIN"),
+  validateAddStore,
   addStore
 );
 
