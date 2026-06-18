@@ -34,6 +34,88 @@ function AdminStores() {
     }
   };
 
+
+
+
+//delete store api
+
+const handleDelete = async (id) => {
+
+  const confirmDelete =
+    window.confirm(
+      "Are you sure you want to delete this store?"
+    );
+
+  if (!confirmDelete) return;
+
+  try {
+
+    const token =
+      localStorage.getItem("token");
+
+    await API.delete(
+      `/admin/store/${id}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    alert("Store Deleted Successfully");
+
+    fetchStores();
+
+  } catch (err) {
+
+    console.log(err);
+    alert("Delete Failed");
+
+  }
+
+};
+
+const handleEdit = async (store) => {
+
+  const newName = prompt(
+    "Enter New Store Name",
+    store.name
+  );
+
+  if (!newName) return;
+
+  try {
+
+    const token =
+      localStorage.getItem("token");
+
+    await API.put(
+      `/admin/store/${store.id}`,
+      {
+        name: newName,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    alert("Store Updated Successfully");
+
+    fetchStores();
+
+  } catch (err) {
+
+    console.log(err);
+    alert("Update Failed");
+
+  }
+
+};
+
+
+
   const filteredAndSortedStores = stores
     .filter(
       (store) =>
@@ -188,6 +270,10 @@ function AdminStores() {
                 <th style={{ padding: "12px" }}>Address</th>
                 <th style={{ padding: "12px" }}>Owner ID</th>
                 <th style={{ padding: "12px" }}>Overall Rating</th>
+
+                <th style={{ padding: "12px" }}>
+  Actions
+</th>
               </tr>
             </thead>
 
@@ -250,12 +336,55 @@ function AdminStores() {
                     >
                       ⭐ {store.overallRating ?? 0}
                     </td>
+
+
+                    <td
+  style={{
+    padding: "12px",
+    borderBottom: "1px solid #ddd",
+  }}
+>
+
+  <button
+    onClick={() =>
+      handleEdit(store)
+    }
+    style={{
+      backgroundColor: "#2563eb",
+      color: "white",
+      border: "none",
+      padding: "8px 12px",
+      borderRadius: "6px",
+      cursor: "pointer",
+      marginRight: "10px",
+    }}
+  >
+    Edit
+  </button>
+
+  <button
+    onClick={() =>
+      handleDelete(store.id)
+    }
+    style={{
+      backgroundColor: "#dc2626",
+      color: "white",
+      border: "none",
+      padding: "8px 12px",
+      borderRadius: "6px",
+      cursor: "pointer",
+    }}
+  >
+    Delete
+  </button>
+
+</td>
                   </tr>
                 ))
               ) : (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="7"
                     align="center"
                     style={{
                       padding: "20px",
